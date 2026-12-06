@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Inventory Report{% endblock %}
+{% block content %}
+<h1>Medicine Inventory Report</h1>
+<div class="stats">
+  <div class="stat"><span>Total medicines</span><strong>{{ total_medicines }}</strong></div>
+  <div class="stat"><span>Total stock units</span><strong>{{ total_stock }}</strong></div>
+  <div class="stat"><span>Low-stock records</span><strong>{{ low_stock|length }}</strong></div>
+</div>
+<div class="two-col">
+  <div class="panel"><h2>Most expensive medicine</h2>
+    {% if most_expensive %}<strong>{{ most_expensive.name }}</strong><p>₹{{ most_expensive.price }} · ID {{ most_expensive.medicine_id }}</p>{% else %}<p>No data.</p>{% endif %}
+  </div>
+  <div class="panel"><h2>Cheapest medicine</h2>
+    {% if cheapest %}<strong>{{ cheapest.name }}</strong><p>₹{{ cheapest.price }} · ID {{ cheapest.medicine_id }}</p>{% else %}<p>No data.</p>{% endif %}
+  </div>
+</div>
+<h2>Low-stock medicines (fewer than 30 units)</h2>
+{% if low_stock %}
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Stock</th><th>Manufacturer</th></tr></thead><tbody>
+{% for m in low_stock %}<tr><td>{{ m.medicine_id }}</td><td>{{ m.name }}</td><td>{{ m.stock }}</td><td>{{ m.manufacturer }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<div class="panel">No low-stock medicines.</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}MongoDB Query Practice{% endblock %}
+{% block content %}
+<h1>MongoDB Query Practice</h1>
+<form method="GET" class="panel query-form">
+  <label>Filter
+    <select name="filter">
+      <option value="all" {% if selected == 'all' %}selected{% endif %}>All medicines</option>
+      <option value="category" {% if selected == 'category' %}selected{% endif %}>By category</option>
+      <option value="over50" {% if selected == 'over50' %}selected{% endif %}>Price greater than ₹50</option>
+      <option value="under100" {% if selected == 'under100' %}selected{% endif %}>Price less than ₹100</option>
+      <option value="lowstock" {% if selected == 'lowstock' %}selected{% endif %}>Stock less than 30</option>
+      <option value="manufacturer" {% if selected == 'manufacturer' %}selected{% endif %}>By manufacturer</option>
+    </select>
+  </label>
+  <label>Category<input name="category" value="{{ category }}" placeholder="e.g. Analgesic"></label>
+  <label>Manufacturer<input name="manufacturer" value="{{ manufacturer }}" placeholder="e.g. ABC Pharma"></label>
+  <label>Sort by
+    <select name="sort"><option value="">No sort</option><option value="price" {% if sort_field == 'price' %}selected{% endif %}>Price</option><option value="stock" {% if sort_field == 'stock' %}selected{% endif %}>Stock</option></select>
+  </label>
+  <label>Direction
+    <select name="direction"><option value="asc" {% if direction == 'asc' %}selected{% endif %}>Ascending</option><option value="desc" {% if direction == 'desc' %}selected{% endif %}>Descending</option></select>
+  </label>
+  <button class="button" type="submit">Run Query</button>
+</form>
+<p class="muted">Category and manufacturer filters use the text entered above. Price and low-stock filters use the lab-sheet conditions.</p>
+{% if medicines %}
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Manufacturer</th></tr></thead><tbody>
+{% for m in medicines %}<tr><td>{{ m.medicine_id }}</td><td>{{ m.name }}</td><td>{{ m.category }}</td><td>₹{{ m.price }}</td><td>{{ m.stock }}</td><td>{{ m.manufacturer }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<div class="panel">No matching documents. Check the filter values or add sample data.</div>{% endif %}
+{% endblock %}

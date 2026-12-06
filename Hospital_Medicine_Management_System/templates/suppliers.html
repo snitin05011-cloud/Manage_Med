@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Embedded Suppliers{% endblock %}
+{% block content %}
+<h1>Medicine and Embedded Supplier Details</h1>
+<p class="muted">Supplier is an embedded document stored inside its medicine document.</p>
+{% if medicines %}
+<div class="table-wrap"><table><thead><tr><th>Medicine</th><th>Medicine ID</th><th>Supplier Name</th><th>Phone</th><th>City</th></tr></thead><tbody>
+{% for m in medicines %}<tr><td>{{ m.name }}</td><td>{{ m.medicine_id }}</td><td>{{ m.supplier.name }}</td><td>{{ m.supplier.phone }}</td><td>{{ m.supplier.city }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<div class="panel">No supplier documents yet. Run <code>python seed_data.py</code> once to add the three examples.</div>{% endif %}
+{% endblock %}

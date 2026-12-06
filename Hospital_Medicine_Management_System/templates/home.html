@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Home | Hospital Medicine Manager{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">HOSPITAL INVENTORY</p>
+  <h1>Medicine Management System</h1>
+  <p>Manage medicine records, monitor stock and generate an inventory report.</p>
+  <a class="button" href="{{ url_for('add_medicine') }}">Add a medicine</a>
+</section>
+<div class="stats">
+  <div class="stat"><span>Total medicines</span><strong>{{ total_medicines }}</strong></div>
+  <div class="stat"><span>Total stock units</span><strong>{{ total_stock }}</strong></div>
+  <div class="stat"><span>Low-stock medicines (&lt;30)</span><strong>{{ low_stock_count }}</strong></div>
+</div>
+<h2>Project modules</h2>
+<div class="link-grid">
+  <a href="{{ url_for('view_medicines') }}">View inventory →</a>
+  <a href="{{ url_for('search_medicine') }}">Search medicine →</a>
+  <a href="{{ url_for('update_stock') }}">Update stock →</a>
+  <a href="{{ url_for('delete_medicine') }}">Delete medicine →</a>
+  <a href="{{ url_for('query_practice') }}">Filter and sort →</a>
+  <a href="{{ url_for('inventory_report') }}">Inventory report →</a>
+</div>
+{% endblock %}

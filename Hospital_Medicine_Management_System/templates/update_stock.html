@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Update Stock{% endblock %}
+{% block content %}
+<h1>Update Medicine Stock</h1>
+<form method="POST" class="panel form-grid">
+  <label>Medicine ID<input type="number" name="medicine_id" min="1" required></label>
+  <label>New Stock<input type="number" name="new_stock" min="0" required></label>
+  <button class="button" type="submit">Update Stock</button>
+</form>
+{% if medicine %}
+<div class="panel result"><h2>Updated medicine</h2><p><b>{{ medicine.name }}</b> (ID {{ medicine.medicine_id }}) now has <b>{{ medicine.stock }}</b> units in stock.</p></div>
+{% endif %}
+{% endblock %}

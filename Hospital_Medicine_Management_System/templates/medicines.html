@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}All Medicines{% endblock %}
+{% block content %}
+<h1>All Medicines</h1>
+{% if medicines %}
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Manufacturer</th></tr></thead>
+<tbody>{% for m in medicines %}
+<tr><td>{{ m.medicine_id }}</td><td>{{ m.name }}</td><td>{{ m.category }}</td><td>₹{{ "%.2f"|format(m.price) }}</td><td>{{ m.stock }}</td><td>{{ m.manufacturer }}</td></tr>
+{% endfor %}</tbody></table></div>
+{% else %}<div class="panel">No medicines found. Add your first medicine.</div>{% endif %}
+{% endblock %}

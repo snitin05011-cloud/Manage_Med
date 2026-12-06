@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Search Medicine{% endblock %}
+{% block content %}
+<h1>Search Medicine</h1>
+<form method="POST" class="panel inline-form">
+  <label>Medicine ID or Name<input type="text" name="term" placeholder="Example: 301 or Paracetamol" required></label>
+  <button class="button" type="submit">Search</button>
+</form>
+{% if searched %}
+  {% if medicines %}
+    <h2>Matching medicines</h2>
+    <div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Manufacturer</th></tr></thead><tbody>
+    {% for m in medicines %}<tr><td>{{ m.medicine_id }}</td><td>{{ m.name }}</td><td>{{ m.category }}</td><td>₹{{ m.price }}</td><td>{{ m.stock }}</td><td>{{ m.manufacturer }}</td></tr>{% endfor %}
+    </tbody></table></div>
+  {% else %}<div class="alert error">No medicine found for that search.</div>{% endif %}
+{% endif %}
+{% endblock %}

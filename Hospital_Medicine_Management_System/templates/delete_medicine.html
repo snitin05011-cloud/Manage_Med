@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Delete Medicine{% endblock %}
+{% block content %}
+<h1>Delete Medicine</h1>
+<form method="POST" class="panel inline-form" onsubmit="return confirm('Are you sure you want to delete this medicine?');">
+  <label>Medicine ID<input type="number" name="medicine_id" min="1" required></label>
+  <button class="button danger" type="submit">Delete Medicine</button>
+</form>
+<p class="muted">Deletion is permanent. The application checks MongoDB after deletion to verify that the record is gone.</p>
+{% endblock %}
